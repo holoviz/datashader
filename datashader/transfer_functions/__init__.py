@@ -708,10 +708,13 @@ def shade(agg, cmap=["lightblue", "darkblue"], color_key=Sets1to3,
     Requires a DataArray with a single data dimension, here called the
     "value", indexed using either 2D or 3D coordinates.
 
-    For a DataArray with 2D coordinates, the RGB channels are computed
-    from the values by interpolated lookup into the given colormap
-    ``cmap``.  The A channel is then set to the given fixed ``alpha``
-    value for all non-zero values, and to zero for all zero values.
+    For 2D colormapping, the RGB channels are computed from the values
+    by interpolated lookup into ``cmap``. Missing pixels are transparent.
+    The missing values are zeros in unsigned integer arrays (such as
+    count aggregates), ``False`` in boolean arrays, and ``NaN`` values in
+    floating-point arrays. Zero remains a data value in signed integer
+    and floating-point arrays.
+
     A dictionary ``color_key`` that specifies categories (values in ``agg``)
     and corresponding colors can be provided to support discrete coloring
     2D aggregates, i.e aggregates with a single category per pixel,
@@ -758,7 +761,7 @@ def shade(agg, cmap=["lightblue", "darkblue"], color_key=Sets1to3,
         True.
     alpha : int or None, optional
         Value between 0 - 255 representing the alpha value to use for
-        colormapped pixels that contain data (i.e. non-NaN values).
+        colormapped pixels that contain data.
         For callable Matplotlib colormaps, ``None`` (the default) preserves
         the alpha values supplied by the colormap, while an explicit numeric
         value overrides them. For other colormaps and categorical shading,
