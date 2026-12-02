@@ -9,7 +9,7 @@ from toolz import concat, unique
 import xarray as xr
 
 from datashader.antialias import AntialiasCombination, AntialiasStage2
-from datashader.utils import isminus1, isnull
+from datashader.utils import isminus1, isnull, shift_and_insert_3d
 import numba as nb
 from numba import cuda as nb_cuda
 
@@ -1557,13 +1557,13 @@ class first_n(_first_n_or_last_n):
             if not isnull(agg[y, x, n-1]):
                 return -1
 
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
-            for i in range(n):
-                if isnull(agg[y, x, i]):
-                    # Nothing to shift.
-                    agg[y, x, i] = field
-                    return i
+            # A while loop rather than a for loop with an early return, as the
+            # latter stops numba from pruning array refcounts in the calling loop.
+            i = 0
+            while not isnull(agg[y, x, i]):
+                i += 1
+            agg[y, x, i] = field
+            return i
         return -1
 
     @staticmethod
@@ -1576,13 +1576,11 @@ class first_n(_first_n_or_last_n):
             if not isnull(agg[y, x, n-1]):
                 return -1
 
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
-            for i in range(n):
-                if isnull(agg[y, x, i]):
-                    # Nothing to shift.
-                    agg[y, x, i] = value
-                    return i
+            i = 0
+            while not isnull(agg[y, x, i]):
+                i += 1
+            agg[y, x, i] = value
+            return i
         return -1
 
     def _create_row_index_selector(self):
@@ -1649,13 +1647,17 @@ class max_n(FloatingNReduction):
     @nb.jit(nogil=True, inline="always")
     def _append(x, y, agg, field):
         if not isnull(field):
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
+            # Walk along stored values to find the insertion index. A while loop
+            # rather than a for loop with an early return, as the latter stops
+            # numba from pruning array refcounts in the calling loop.
             n = agg.shape[2]
-            for i in range(n):
-                if isnull(agg[y, x, i]) or field > agg[y, x, i]:
-                    shift_and_insert(agg[y, x], field, i)
-                    return i
+            i = 0
+            while i < n and not isnull(agg[y, x, i]) and agg[y, x, i] >= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     @staticmethod
@@ -1663,13 +1665,14 @@ class max_n(FloatingNReduction):
     def _append_antialias(x, y, agg, field, aa_factor, prev_aa_factor):
         value = field*aa_factor
         if not isnull(value):
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if isnull(agg[y, x, i]) or value > agg[y, x, i]:
-                    shift_and_insert(agg[y, x], value, i)
-                    return i
+            i = 0
+            while i < n and not isnull(agg[y, x, i]) and agg[y, x, i] >= value:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, value, i)
+            return i
         return -1
 
     # GPU append functions
@@ -1739,13 +1742,17 @@ class min_n(FloatingNReduction):
     @nb.jit(nogil=True, inline="always")
     def _append(x, y, agg, field):
         if not isnull(field):
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
+            # Walk along stored values to find the insertion index. A while loop
+            # rather than a for loop with an early return, as the latter stops
+            # numba from pruning array refcounts in the calling loop.
             n = agg.shape[2]
-            for i in range(n):
-                if isnull(agg[y, x, i]) or field < agg[y, x, i]:
-                    shift_and_insert(agg[y, x], field, i)
-                    return i
+            i = 0
+            while i < n and not isnull(agg[y, x, i]) and agg[y, x, i] <= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     @staticmethod
@@ -1753,13 +1760,14 @@ class min_n(FloatingNReduction):
     def _append_antialias(x, y, agg, field, aa_factor, prev_aa_factor):
         value = field*aa_factor
         if not isnull(value):
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if isnull(agg[y, x, i]) or value < agg[y, x, i]:
-                    shift_and_insert(agg[y, x], value, i)
-                    return i
+            i = 0
+            while i < n and not isnull(agg[y, x, i]) and agg[y, x, i] <= value:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, value, i)
+            return i
         return -1
 
     # GPU append functions
@@ -1915,27 +1923,38 @@ class where(FloatingReduction):
         return ret
 
     # CPU append functions
-    # All where._append* functions have an extra argument which is the update index.
+    # All where._append* functions have an extra argument which is the update index.
     # For 3D aggs like max_n, this is the index of insertion in the final dimension,
     # and the previous values from this index upwards are shifted along to make room
     # for the new value.
+    #
+    # The 2D and 3D cases are separate functions that are inlined by numba. A
+    # single function branching on agg.ndim cannot be inlined, and a non-inlined
+    # call inside the conditional of the generated append function stops numba
+    # from pruning array refcounts, costing several atomic operations per point.
     @staticmethod
-    @ngjit
+    @nb.jit(nogil=True, inline="always")
     def _append(x, y, agg, field, update_index):
-        if agg.ndim > 2:
-            shift_and_insert(agg[y, x], field, update_index)
-        else:
-            agg[y, x] = field
+        agg[y, x] = field
         return update_index
 
     @staticmethod
-    @ngjit
+    @nb.jit(nogil=True, inline="always")
+    def _append_n(x, y, agg, field, update_index):
+        shift_and_insert_3d(agg, y, x, field, update_index)
+        return update_index
+
+    @staticmethod
+    @nb.jit(nogil=True, inline="always")
     def _append_antialias(x, y, agg, field, aa_factor, prev_aa_factor, update_index):
         # Ignore aa_factor.
-        if agg.ndim > 2:
-            shift_and_insert(agg[y, x], field, update_index)
-        else:
-            agg[y, x] = field
+        agg[y, x] = field
+
+    @staticmethod
+    @nb.jit(nogil=True, inline="always")
+    def _append_antialias_n(x, y, agg, field, aa_factor, prev_aa_factor, update_index):
+        # Ignore aa_factor.
+        shift_and_insert_3d(agg, y, x, field, update_index)
 
     @staticmethod
     @nb_cuda.jit(device=True)
@@ -1964,6 +1983,11 @@ class where(FloatingReduction):
                 return self._append_antialias_cuda
             else:
                 return self._append_cuda
+        elif isinstance(self.selector, FloatingNReduction):
+            if antialias:
+                return self._append_antialias_n
+            else:
+                return self._append_n
         else:
             if antialias:
                 return self._append_antialias
@@ -2411,13 +2435,14 @@ class _max_n_row_index(_max_n_or_min_n_row_index):
     def _append(x, y, agg, field):
         # field is int64 row index
         if field != -1:
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if agg[y, x, i] == -1 or field > agg[y, x, i]:
-                    shift_and_insert(agg[y, x], field, i)
-                    return i
+            i = 0
+            while i < n and agg[y, x, i] != -1 and agg[y, x, i] >= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     @staticmethod
@@ -2426,16 +2451,14 @@ class _max_n_row_index(_max_n_or_min_n_row_index):
         # field is int64 row index
         # Ignoring aa_factor
         if field != -1:
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if agg[y, x, i] == -1 or field > agg[y, x, i]:
-                    # Bump previous values along to make room for new value.
-                    for j in range(n-1, i, -1):
-                        agg[y, x, j] = agg[y, x, j-1]
-                    agg[y, x, i] = field
-                    return i
+            i = 0
+            while i < n and agg[y, x, i] != -1 and agg[y, x, i] >= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     # GPU append functions
@@ -2494,13 +2517,14 @@ class _min_n_row_index(_max_n_or_min_n_row_index):
     def _append(x, y, agg, field):
         # field is int64 row index
         if field != -1:
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if agg[y, x, i] == -1 or field < agg[y, x, i]:
-                    shift_and_insert(agg[y, x], field, i)
-                    return i
+            i = 0
+            while i < n and agg[y, x, i] != -1 and agg[y, x, i] <= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     @staticmethod
@@ -2509,13 +2533,14 @@ class _min_n_row_index(_max_n_or_min_n_row_index):
         # field is int64 row index
         # Ignoring aa_factor
         if field != -1:
-            # Linear walk along stored values.
-            # Could do binary search instead but not expecting n to be large.
             n = agg.shape[2]
-            for i in range(n):
-                if agg[y, x, i] == -1 or field < agg[y, x, i]:
-                    shift_and_insert(agg[y, x], field, i)
-                    return i
+            i = 0
+            while i < n and agg[y, x, i] != -1 and agg[y, x, i] <= field:
+                i += 1
+            if i == n:
+                return -1
+            shift_and_insert_3d(agg, y, x, field, i)
+            return i
         return -1
 
     @staticmethod

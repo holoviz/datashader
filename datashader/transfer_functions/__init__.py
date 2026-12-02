@@ -367,28 +367,38 @@ def _interpolate(agg, cmap, how, alpha, span, min_alpha, name, rescale_discrete_
         cmap = list(cmap)
     if isinstance(cmap, tuple) and isinstance(cmap[0], str):
         cmap = list(cmap)  # Tuple of hex values or color names, as produced by Bokeh
+    img = None
     if isinstance(cmap, list):
         rspan, gspan, bspan = np.array(list(zip(*map(rgb, cmap))))
         span = np.linspace(span[0], span[1], len(cmap))
-        # interp never yields inf, so zeroing NaNs matches nan_to_num.
-        xp = cupy if cupy and isinstance(data, cupy.ndarray) else np
-        nan = xp.isnan(data)
-        channels = []
-        for cspan in (rspan, gspan, bspan):
-            c = interp(data, span, cspan, left=255)
-            xp.copyto(c, 0, where=nan)
-            channels.append(c.astype(np.uint8))
-        channels.append(xp.where(nan, 0, alpha).astype(np.uint8))
-        rgba = xp.dstack(channels)
+        fp = np.column_stack([rspan, gspan, bspan, np.full(len(cmap), alpha)]).astype(np.float64)
+        img = _interp_rgba_or_none(data, span, fp, left=(255, 255, 255, alpha), right=fp[-1],
+                                   nanval=(0, 0, 0, 0))
+        if img is None:
+            # interp never yields inf, so zeroing NaNs matches nan_to_num.
+            xp = cupy if cupy and isinstance(data, cupy.ndarray) else np
+            nan = xp.isnan(data)
+            channels = []
+            for cspan in (rspan, gspan, bspan):
+                c = interp(data, span, cspan, left=255)
+                xp.copyto(c, 0, where=nan)
+                channels.append(c.astype(np.uint8))
+            channels.append(xp.where(nan, 0, alpha).astype(np.uint8))
+            rgba = xp.dstack(channels)
     elif isinstance(cmap, str) or isinstance(cmap, tuple):
         color = rgb(cmap)
         aspan = np.arange(min_alpha, alpha+1)
         span = np.linspace(span[0], span[1], len(aspan))
-        r = np.full(data.shape, color[0], dtype=np.uint8)
-        g = np.full(data.shape, color[1], dtype=np.uint8)
-        b = np.full(data.shape, color[2], dtype=np.uint8)
-        a = np.nan_to_num(interp(data, span, aspan, left=0, right=255), copy=False).astype(np.uint8)
-        rgba = np.dstack([r, g, b, a])
+        fp = np.column_stack([np.full((len(aspan), 3), color), aspan]).astype(np.float64)
+        img = _interp_rgba_or_none(data, span, fp, left=(*color, 0), right=(*color, 255),
+                                   nanval=(*color, 0))
+        if img is None:
+            r = np.full(data.shape, color[0], dtype=np.uint8)
+            g = np.full(data.shape, color[1], dtype=np.uint8)
+            b = np.full(data.shape, color[2], dtype=np.uint8)
+            a = np.nan_to_num(interp(data, span, aspan, left=0, right=255),
+                              copy=False).astype(np.uint8)
+            rgba = np.dstack([r, g, b, a])
     elif callable(cmap):
         # Assume callable is matplotlib colormap
         scaled_data = (data - span[0])/(span[1] - span[0])
@@ -405,13 +415,29 @@ def _interpolate(agg, cmap, how, alpha, span, min_alpha, name, rescale_discrete_
         raise TypeError("Expected `cmap` of `matplotlib.colors.Colormap`, "
                         f"`list`, `str`, or `tuple`; got: '{type(cmap)}'")
 
-    img = rgba.view(np.uint32).reshape(data.shape)
+    if img is None:
+        img = rgba.view(np.uint32).reshape(data.shape)
 
     if cupy and isinstance(img, cupy.ndarray):
         # Convert cupy array to numpy for final image
         img = cupy.asnumpy(img)
 
     return Image(img, coords=agg.coords, dims=agg.dims, name=name)
+
+
+def _interp_rgba_or_none(data, xp, fp, left, right, nanval):
+    """Single-pass colorize of numpy ``data``, or None when the fused kernel
+    does not apply (GPU arrays, unusual dtypes, or a degenerate span) so the
+    caller falls back to channel-by-channel ``np.interp``.
+    """
+    if (not isinstance(data, np.ndarray) or data.ndim != 2 or data.dtype.kind not in 'fiu'
+            or not data.dtype.isnative or data.dtype.char in 'eg'  # float16, longdouble
+            or len(xp) < 2 or not np.all(np.isfinite(xp)) or not xp[-1] > xp[0]):
+        return None
+    from ._cpu_utils import _interp_rgba
+    return _interp_rgba(np.ascontiguousarray(data), np.asarray(xp, dtype=np.float64), fp,
+                        np.asarray(left, dtype=np.float64), np.asarray(right, dtype=np.float64),
+                        np.asarray(nanval, dtype=np.float64))
 
 def _sum_last_axis(a):
     """``a.sum(axis=-1)`` for a short last axis, bit-identical to NumPy.
