@@ -53,7 +53,12 @@ def test_string_output():
     assert count == 20  # Update if more subclasses are added
 
 
-def test_mode_raise_error():
+@pytest.mark.parametrize(
+    "x_range, y_range",
+    [((0, 3), (0, 4)), ((100, 103), (100, 104))],
+    ids=["overlapping-viewport", "empty-viewport"],
+)
+def test_mode_raise_error(x_range, y_range):
     # Test for https://github.com/holoviz/datashader/issues/1435
     xr_ds = xr.Dataset(
         {"foo": (("x", "y"), np.arange(120).reshape(30, 4))},
@@ -62,6 +67,6 @@ def test_mode_raise_error():
     xr_ds = xr_ds.drop_indexes(("x", "y"))
     xr_ds["x"], xr_ds["y"] = xr.broadcast(xr_ds.x, xr_ds.y)
 
-    cvs = ds.Canvas(x_range=(0, 3), y_range=(0, 4))
-    with pytest.raises(NotImplementedError):
+    cvs = ds.Canvas(x_range=x_range, y_range=y_range)
+    with pytest.raises(NotImplementedError, match="only for rasters"):
         cvs.quadmesh(xr_ds, x="x", y="y", agg=ds.reductions.mode("foo"))
