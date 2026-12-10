@@ -1835,8 +1835,7 @@ class mode(Reduction):
         raise NotImplementedError("mode is currently implemented only for rasters")
 
     @staticmethod
-    @ngjit
-    def _finalize(bases, **kwargs):
+    def _finalize(bases, cuda=False, **kwargs):
         raise NotImplementedError("mode is currently implemented only for rasters")
 
 
