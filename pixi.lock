@@ -8176,12 +8176,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/croaring-4.4.2-hecca717_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-bindings-13.5.0-py313h901f96d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-core-1.3.1-cuda13_py313h80c246d_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-crt-tools-13.3.73-ha770c72_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-cudart-13.3.29-hecca717_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-cudart-dev-13.3.29-hecca717_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-cudart-static-13.3.29-hecca717_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvcc-impl-13.3.73-h376f20c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvcc-tools-13.3.73-hecca717_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvrtc-13.3.33-hecca717_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvvm-impl-13.3.73-hb03c661_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvvm-tools-13.3.73-hb03c661_1.conda
@@ -8244,11 +8241,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libnl-3.11.0-hb03c661_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libnuma-2.0.18-hb03c661_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-5.3.0.16-h7bcfba5_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-dev-5.3.0.16-h7bcfba5_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-6.0.0.12-h345135a_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-dev-6.0.0.12-h345135a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvfatbin-13.3.29-hecca717_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvjitlink-13.5.37-h393e864_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvptxcompiler-dev-13.3.73-ha770c72_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvjitlink-13.5.79-h393e864_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libopentelemetry-cpp-1.27.0-h3133023_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libopentelemetry-cpp-headers-1.27.0-ha770c72_1.conda
@@ -8280,7 +8276,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nlohmann_json-3.12.0-h54a6638_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/numba-0.64.0-py313h5dce7c4_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/numba-cuda-0.30.4-py313h901f96d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/numba-cuda-mlir-0.6.1-np2py313ha712eb7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/numpy-2.4.6-py313hf6604e3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nvtx-0.2.17-py313h995f894_0.conda
@@ -8321,12 +8316,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cpython-3.13.18-py313hd8ed1ab_101.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-cccl_linux-64-13.3.3.4.1-ha770c72_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-crt-dev_linux-64-13.3.73-ha770c72_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-cudart-dev_linux-64-13.3.29-h376f20c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-cudart-static_linux-64-13.3.29-h376f20c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-cudart_linux-64-13.3.29-h376f20c_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-nvcc-dev_linux-64-13.3.73-he91c749_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-nvvm-dev_linux-64-13.3.73-ha770c72_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-pathfinder-1.9.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-version-13.3-hcbadf70_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dask-2026.7.1-pyhc364b38_0.conda
@@ -8339,7 +8331,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jinja2-3.1.6-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/libnvptxcompiler-dev_linux-64-13.3.73-ha770c72_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda
@@ -8377,15 +8368,15 @@ environments:
       - conda: https://conda.anaconda.org/pyviz/label/dev/noarch/colorcet-3.2.1-py_0.conda
       - conda: https://conda.anaconda.org/pyviz/label/dev/noarch/param-2.5.0-py_0.conda
       - conda: https://conda.anaconda.org/pyviz/label/dev/noarch/pyct-0.6.0-py_0.tar.bz2
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/cudf-26.10.02-cuda13_cp311_abi3_261020221108_2cd6c6c0.conda
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/libcudf-26.10.02-cuda13_261020221108_2cd6c6c0.conda
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/libkvikio-26.10.00-cuda13_261007164455_5530d767.conda
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/librmm-26.10.00-cuda13_261007164415_5ab04250.conda
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/pylibcudf-26.10.02-cuda13_cp311_abi3_261020221108_2cd6c6c0.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/cudf-26.12.00-cuda13_cp312_abi3_261209173114_f8595239.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/libcudf-26.12.00-cuda13_261209173114_f8595239.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/libkvikio-26.12.00-cuda13_261209155808_6e6b8f49.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/librmm-26.12.00-cuda13_261209155735_79ddd07f.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/pylibcudf-26.12.00-cuda13_cp312_abi3_261209173114_f8595239.conda
       - conda: https://conda.anaconda.org/rapidsai/linux-64/rapids-logger-0.3.0-h2931400_0.conda
-      - conda: https://conda.anaconda.org/rapidsai/linux-64/rmm-26.10.00-cuda13_cp311_abi3_261007164415_5ab04250.conda
-      - conda: https://conda.anaconda.org/rapidsai/noarch/dask-cudf-26.10.02-261020221108_2cd6c6c0.conda
-      - conda: https://conda.anaconda.org/rapidsai/noarch/rapids-dask-dependency-26.10.00-261007164206_06e34f63.conda
+      - conda: https://conda.anaconda.org/rapidsai/linux-64/rmm-26.12.00-cuda13_cp312_abi3_261209155735_79ddd07f.conda
+      - conda: https://conda.anaconda.org/rapidsai/noarch/dask-cudf-26.12.00-261209173114_f8595239.conda
+      - conda: https://conda.anaconda.org/rapidsai/noarch/rapids-dask-dependency-26.12.00-261209155621_199f81c3.conda
       - conda_source: datashader[0a535e73] @ .
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -9673,15 +9664,6 @@ packages:
   run_exports: {}
   size: 2503397
   timestamp: 1795038944807
-- conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-crt-tools-13.3.73-ha770c72_1.conda
-  sha256: 2be2013460c18858cadf54bebe089b7f5a4f0c3e9c7dbb0930b32fe407bffc4f
-  md5: e98cbf0020c1e3db50b797a229f177a9
-  depends:
-  - cuda-version >=13.3,<13.4.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 30123
-  timestamp: 1787703441049
 - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-cudart-13.3.29-hecca717_0.conda
   sha256: 3d74819f261d77a410e8f8ddbd973446c312ec76605d60619d9b85113eca9632
   md5: 3fc21c99786b908fd7f32ea279fc9780
@@ -9725,39 +9707,6 @@ packages:
   run_exports: {}
   size: 24626
   timestamp: 1779898435744
-- conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvcc-impl-13.3.73-h376f20c_1.conda
-  sha256: 45e5738d1896ffe517d118210b432b193577f8086cb8be4e2412730f4fa1aa80
-  md5: 80b50ecd5cd3bdaf6e006190bfbbbacc
-  depends:
-  - cuda-cudart >=13.3.29,<14.0a0
-  - cuda-cudart-dev
-  - cuda-nvcc-dev_linux-64 13.3.73 he91c749_1
-  - cuda-nvcc-tools 13.3.73 hecca717_1
-  - cuda-nvvm-impl 13.3.73 hb03c661_1
-  - cuda-version >=13.3,<13.4.0a0
-  - libnvptxcompiler-dev 13.3.73 ha770c72_1
-  constrains:
-  - gcc_impl_linux-64 >=6,<16.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 28220
-  timestamp: 1787703607362
-- conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvcc-tools-13.3.73-hecca717_1.conda
-  sha256: 6adc60d76af7461812cdb056b8dd9879507ade10ef578cbaee5838a8e8fe205e
-  md5: 83fb3d735cccb2043389f696e23b416c
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - cuda-crt-tools 13.3.73 ha770c72_1
-  - cuda-nvvm-tools 13.3.73 hb03c661_1
-  - cuda-version >=13.3,<13.4.0a0
-  - libgcc >=14
-  - libstdcxx >=14
-  constrains:
-  - gcc_impl_linux-64 >=6,<16.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 34657421
-  timestamp: 1787703548053
 - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvrtc-13.3.33-hecca717_0.conda
   sha256: a70641e7d81694f57c7df46a17b657594393082dad667532c29df9540b7f99ca
   md5: 57124a775cb937bb2bfd10f09a230430
@@ -12568,33 +12517,33 @@ packages:
     - libnuma >=2.0.18,<3.0a0
   size: 44657
   timestamp: 1786135384316
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-5.3.0.16-h7bcfba5_0.conda
-  sha256: 26bdc17d53267643f82dd9c9f21220f2fcbf9bc601f26da334ed68eccc0fa4bc
-  md5: 9e080d734c287902601448f9486fab7f
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-6.0.0.12-h345135a_0.conda
+  sha256: f788ae1973163db568970d80eaeb26ef6fc62845ad108b8b4e077472cc0bc26c
+  md5: 60f195bbed0ded78776a796eb1ea79bc
   depends:
   - __glibc >=2.28,<3.0.a0
   - cuda-version >=13,<14.0a0
-  - libgcc >=14
-  - libstdcxx >=14
+  - libgcc >=15
+  - libstdcxx >=15
   license: LicenseRef-nvCOMP-Software-License-Agreement AND LicenseRef-NVIDIA-End-User-License-Agreement
   run_exports: {}
-  size: 26936745
-  timestamp: 1784081627355
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-dev-5.3.0.16-h7bcfba5_0.conda
-  sha256: 10655127d61f2b9f83b8ce6cb849b6578143d3dc3bb74027f300e49e0b6ab106
-  md5: 8e82ef02a73097640c44dd5ad9c044c1
+  size: 28054427
+  timestamp: 1791985575116
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvcomp-dev-6.0.0.12-h345135a_0.conda
+  sha256: 8db16ebe412803b6abeb51171fa5197796c354d3675ae19ce568cfde788019b6
+  md5: b22f81d7606a750c5b1b7a73b7bf7871
   depends:
   - __glibc >=2.28,<3.0.a0
   - cuda-version >=13,<14.0a0
-  - libgcc >=14
-  - libnvcomp 5.3.0.16 h7bcfba5_0
-  - libstdcxx >=14
+  - libgcc >=15
+  - libnvcomp 6.0.0.12 h345135a_0
+  - libstdcxx >=15
   license: LicenseRef-nvCOMP-Software-License-Agreement AND LicenseRef-NVIDIA-End-User-License-Agreement
   run_exports:
     weak:
-    - libnvcomp >=5.3.0.16,<6.0a0
-  size: 57947
-  timestamp: 1784081642107
+    - libnvcomp >=6.0.0.12,<7.0a0
+  size: 58956
+  timestamp: 1791985586458
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libnvfatbin-13.3.29-hecca717_1.conda
   sha256: 2f4f4824d6eb16693fa04aca1f872b64df48445e26e8a357dc538bf9825c25fa
   md5: df0f2d96a171e8f843d4f03fa3d8d3d9
@@ -12607,9 +12556,9 @@ packages:
   run_exports: {}
   size: 470857
   timestamp: 1782920237017
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvjitlink-13.5.37-h393e864_0.conda
-  sha256: 55568e6d0c1874670460dea524aeb7a068abe7019905c13f6b5c30d78aa20e08
-  md5: 715b30da39a2cea93a39ae391e900a81
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvjitlink-13.5.79-h393e864_0.conda
+  sha256: a2e53b336c3ff03a1fc72ff58daf62aa37ac049ba3f86bdc604629ccdf92f4ef
+  md5: 7ca44ce8a5348d6d1e76bb25bfb9f39e
   depends:
   - __glibc >=2.28,<3.0.a0
   - cuda-version >=13,<13.6.0a0
@@ -12617,18 +12566,8 @@ packages:
   - libstdcxx >=15
   license: LicenseRef-NVIDIA-End-User-License-Agreement
   run_exports: {}
-  size: 35404609
-  timestamp: 1793827447618
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libnvptxcompiler-dev-13.3.73-ha770c72_1.conda
-  sha256: 385a2e60cb2f6854134daafac9935335a2c10237f6fd83e7b1137a3d7c846354
-  md5: 367de9671743bf515680d8d7e41514ce
-  depends:
-  - cuda-version >=13.3,<13.4.0a0
-  - libnvptxcompiler-dev_linux-64 13.3.73 ha770c72_1
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 27739
-  timestamp: 1787703595006
+  size: 35446529
+  timestamp: 1796677957377
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda
   sha256: 69a722751e14eab2eb3bfdcb9acb1187afbd962b0c49b48d829341e0f6787f60
   md5: 7e19fcd73d7f0997d3cb3326d2586a86
@@ -14285,30 +14224,6 @@ packages:
   run_exports: {}
   size: 6232070
   timestamp: 1794996344402
-- conda: https://conda.anaconda.org/conda-forge/linux-64/numba-cuda-0.30.4-py313h901f96d_1.conda
-  sha256: 426c7f98ff0a61552be22dfe76d79094e209851405961afdf9b4b459c408e9c8
-  md5: df5854dd837f96ac2a0100fab1138a48
-  depends:
-  - python
-  - numba >=0.60.0
-  - numpy >=1.22,<2.5.0a0
-  - cuda-bindings >=12.9.1,<14.0.0
-  - cuda-core >=0.5.1,<2.0.0
-  - cuda-cudart-dev
-  - cuda-pathfinder >=1.4.0,<2.0.0
-  - cuda-version >=12
-  - cuda-nvcc-impl
-  - packaging
-  - libstdcxx >=15
-  - libgcc >=15
-  - __glibc >=2.17,<3.0.a0
-  - python_abi 3.13.* *_cp313
-  - numpy >=1.25,<3
-  license: BSD-2-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 3296518
-  timestamp: 1789744056682
 - conda: https://conda.anaconda.org/conda-forge/linux-64/numba-cuda-mlir-0.6.1-np2py313ha712eb7_0.conda
   sha256: 88ef209ba578b93e73fa20e8991aa091d3befcf1377c7709192a3786407f1480
   md5: 8360d0dd70d45e1dad6590ad6804507f
@@ -18213,15 +18128,6 @@ packages:
   run_exports: {}
   size: 1481696
   timestamp: 1794016264711
-- conda: https://conda.anaconda.org/conda-forge/noarch/cuda-crt-dev_linux-64-13.3.73-ha770c72_1.conda
-  sha256: 1e1036f983ff02151bf72eec86103f3303883eaaa9e752c797f98bfd64cb5e28
-  md5: 8862ed846a781454e3901d8ee8c6558b
-  depends:
-  - cuda-version >=13.3,<13.4.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 116442
-  timestamp: 1787703437645
 - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-cudart-dev_linux-64-13.3.29-h376f20c_0.conda
   sha256: d95f1b404119e3f72edb7ac5dbd4443e2d7d040f7d68c3905c0dd7ad78f11311
   md5: 4165013e8d24dd61774458e6f2e36c32
@@ -18254,30 +18160,6 @@ packages:
   run_exports: {}
   size: 206064
   timestamp: 1779898416941
-- conda: https://conda.anaconda.org/conda-forge/noarch/cuda-nvcc-dev_linux-64-13.3.73-he91c749_1.conda
-  sha256: 3cb2699a5e2ef6e71da807f171f099b9957514f0a88aac31e780a304983ce6d6
-  md5: 6c0f9ff98b17ffdd35a91f016bb68176
-  depends:
-  - cuda-crt-dev_linux-64 13.3.73 ha770c72_1
-  - cuda-nvvm-dev_linux-64 13.3.73 ha770c72_1
-  - cuda-version >=13.3,<13.4.0a0
-  - libgcc >=6
-  - libnvptxcompiler-dev_linux-64 13.3.73 ha770c72_1
-  constrains:
-  - gcc_impl_linux-64 >=6,<16.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 29326
-  timestamp: 1787703602069
-- conda: https://conda.anaconda.org/conda-forge/noarch/cuda-nvvm-dev_linux-64-13.3.73-ha770c72_1.conda
-  sha256: ca8069929ad3540d06cc668cb4d0db9677adae088fbde451764423e73b96feb1
-  md5: e091b729c9abfa28c4168653c68baca8
-  depends:
-  - cuda-version >=13.3,<13.4.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 27872
-  timestamp: 1787703444057
 - conda: https://conda.anaconda.org/conda-forge/noarch/cuda-pathfinder-1.9.1-pyh5ded981_0.conda
   sha256: 3fabe34f98fade90093ffa655f0dfd4bb7679517728dd7a5d871c708cc048e6f
   md5: 3b0e3c37bc5ee74f482e162602492618
@@ -19337,15 +19219,6 @@ packages:
   run_exports: {}
   size: 15985
   timestamp: 1790248688216
-- conda: https://conda.anaconda.org/conda-forge/noarch/libnvptxcompiler-dev_linux-64-13.3.73-ha770c72_1.conda
-  sha256: fbc919f6bff53456580086f6980cf71dbb01abe6b3833e2c3794784e0b37054f
-  md5: 877d95c63e88fc34739e98b266815ca2
-  depends:
-  - cuda-version >=13.3,<13.4.0a0
-  license: LicenseRef-NVIDIA-End-User-License-Agreement
-  run_exports: {}
-  size: 11022914
-  timestamp: 1787703524254
 - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
   sha256: ffbbb6eace53e7edee1e2e9948e4c8774eb4b382dea185d827865afb7b694c7f
   md5: 786c0fa25c80049e9d4b5cd960a5a0b2
@@ -35475,24 +35348,25 @@ packages:
   license: BSD-2-Clause
   size: 83937
   timestamp: 1791787819302
-- conda: https://conda.anaconda.org/rapidsai/linux-64/cudf-26.10.02-cuda13_cp311_abi3_261020221108_2cd6c6c0.conda
+- conda: https://conda.anaconda.org/rapidsai/linux-64/cudf-26.12.00-cuda13_cp312_abi3_261209173114_f8595239.conda
+  build_number: 0
   noarch: python
-  sha256: bcc70b7427404bbf9aad71c6fe0b7f2182e644dfa063b3827e34ce56faef65e7
-  md5: 29e9130c1b9c67a3406923df7360e3c8
+  sha256: 872f07e7191b7a748bf6542edbff47fbdbb897f9518efb223987dacd0d171151
+  md5: c92b701d206ce26f03c5f985d40c34ba
   depends:
+  - librmm 26.12.*
   - python
   - pandas >=3.0.0,<3.1.0
   - cupy >=14.0.1,!=14.1.0
-  - numba-cuda >=0.22.2,<0.31.0
   - numba-cuda-mlir >=0.3.0
   - numba >=0.60.0,<0.65.0
   - numpy >=2.0,<3.0
   - pyarrow >=19.0.0
-  - libcudf 26.10.2.*
-  - pylibcudf 26.10.2.*
-  - rmm >=26.10.0,<26.11.0a0
+  - libcudf 26.12.0.*
+  - pylibcudf 26.12.0.*
+  - rmm >=26.12.0,<26.13.0a0
   - fsspec >=0.6.0
-  - cuda-bindings >=13.0.1,<14.0
+  - cuda-bindings >=13.0.2,<14.0
   - libcufile
   - cuda-version >=13,<14.0a0
   - nvtx >=0.2.1
@@ -35500,97 +35374,100 @@ packages:
   - cachetools
   - rich
   - libgcc >=14
-  - __glibc >=2.28,<3.0.a0
   - libstdcxx >=14
+  - __glibc >=2.28,<3.0.a0
   - _python_abi3_support 1.*
-  - cpython >=3.11
-  - libcudf >=26.10.2,<26.11.0a0
+  - cpython >=3.12
+  - libcudf >=26.12.0,<26.13.0a0
   license: Apache-2.0
   run_exports: {}
-  size: 1691049
-  timestamp: 1792537609408
-- conda: https://conda.anaconda.org/rapidsai/linux-64/libcudf-26.10.02-cuda13_261020221108_2cd6c6c0.conda
-  sha256: 21341473513607ad8d196809f5a026eaa625db3e9fe692cb10523257019b44a6
-  md5: c1e5204b130291cfa2ee8a170ac4dbc8
+  size: 811249
+  timestamp: 1796845767878
+- conda: https://conda.anaconda.org/rapidsai/linux-64/libcudf-26.12.00-cuda13_261209173114_f8595239.conda
+  build_number: 0
+  sha256: 468b78f318ad4ed024f8a382c41ed957a2e4ee21af2ee8c56813c434b9fdf579
+  md5: 66eac3139012842831015f5a875b69f5
   depends:
+  - libzlib >=1.2.13
   - cuda-version >=13,<14.0a0
   - cuda-nvrtc
   - cuda-sanitizer-api
   - libcufile
-  - librmm 26.10.*
-  - libkvikio 26.10.*
-  - libnvcomp-dev 5.3.0.16.*
+  - librmm 26.12.*
+  - libkvikio 26.12.*
+  - libnvcomp-dev 6.0.0.12.*
   - dlpack >=0.8,<1.0
   - rapids-logger 0.3.*
   - libgcc >=14
-  - __glibc >=2.28,<3.0.a0
   - libstdcxx >=14
-  - libnvcomp >=5.3.0.16,<6.0a0
-  - libnvjitlink >=13.4.92,<14.0a0
+  - __glibc >=2.28,<3.0.a0
+  - libnvcomp >=6.0.0.12,<7.0a0
+  - libnvjitlink >=13.5.79,<14.0a0
   - croaring >=4.4.2,<4.4.3.0a0
   license: Apache-2.0
   run_exports:
     weak:
-    - libcudf >=26.10.2,<26.11.0a0
-  size: 280612854
-  timestamp: 1792534372286
-- conda: https://conda.anaconda.org/rapidsai/linux-64/libkvikio-26.10.00-cuda13_261007164455_5530d767.conda
+    - libcudf >=26.12.0,<26.13.0a0
+  size: 276171512
+  timestamp: 1796837767595
+- conda: https://conda.anaconda.org/rapidsai/linux-64/libkvikio-26.12.00-cuda13_261209155808_6e6b8f49.conda
   build_number: 0
-  sha256: f897d1207bc714712e619e48e6e7c2d17ffb2a57b86027c7d3d45c84bc2d697f
-  md5: 5945a5ce8869896d373ec403f2ba1dee
+  sha256: 41d5e4ac5c004fdc108d74839c880e67407adc7e37c3bd994f64c3a768794b1e
+  md5: a536346b318fd3b193a4b748719de466
   depends:
   - cuda-version >=13,<14.0a0
   - libcufile-dev
   - rapids-logger 0.3.*
-  - libgcc >=16
-  - libstdcxx >=15
   - libgcc >=15
+  - libstdcxx >=15
   - __glibc >=2.28,<3.0.a0
   - libcurl >=8.13.0,<9.0a0
   - libnuma >=2.0.18,<3.0a0
+  - libgcc >=16
   license: Apache-2.0
   run_exports: {}
-  size: 647138
-  timestamp: 1791391791468
-- conda: https://conda.anaconda.org/rapidsai/linux-64/librmm-26.10.00-cuda13_261007164415_5ab04250.conda
-  build_number: 0
-  sha256: 4af1fa36f59f0ac018175afaf30befc1295fc1f036b255e2c3d9b9264aeb40af
-  md5: 11be422907eb3353358c3c38d9aed88a
+  size: 697719
+  timestamp: 1796831985276
+- conda: https://conda.anaconda.org/rapidsai/linux-64/librmm-26.12.00-cuda13_261209155735_79ddd07f.conda
+  sha256: 70a5aefb2e5487409fede2fdcf04302a14d6fc69265ba744722a06de4ea93e3f
+  md5: 2d8b46c104aaca2319f51e5304e0a548
   depends:
   - cuda-version >=13,<14.0a0
   - rapids-logger 0.3.*
-  - __glibc >=2.28,<3.0.a0
   - libgcc >=14
   - libstdcxx >=14
+  - __glibc >=2.28,<3.0.a0
   license: Apache-2.0
   run_exports:
     weak:
-    - librmm >=26.10.0,<26.11.0a0
-  size: 2321225
-  timestamp: 1791391616315
-- conda: https://conda.anaconda.org/rapidsai/linux-64/pylibcudf-26.10.02-cuda13_cp311_abi3_261020221108_2cd6c6c0.conda
+    - librmm >=26.12.0,<26.13.0a0
+  size: 2742050
+  timestamp: 1796831948833
+- conda: https://conda.anaconda.org/rapidsai/linux-64/pylibcudf-26.12.00-cuda13_cp312_abi3_261209173114_f8595239.conda
+  build_number: 0
   noarch: python
-  sha256: d428caf98efb8340677bbfa7b82de45ada482d500f147e8e3f833db07f307f5f
-  md5: 583838153fe8d8ba67a9d07d2a5a6a1a
+  sha256: 723be16cd1e35e530d14669ae172a8bd584b14f10ef8ce1ce95802831030e2b9
+  md5: 78df70d85940a6477a98c81205ff8e12
   depends:
+  - librmm 26.12.*
   - cuda-version >=13,<14.0a0
   - python
-  - libcudf 26.10.2.*
-  - rmm >=26.10.0,<26.11.0a0
-  - cuda-bindings >=13.0.1,<14.0
+  - libcudf 26.12.0.*
+  - rmm >=26.12.0,<26.13.0a0
+  - cuda-bindings >=13.0.2,<14.0
   - nvtx >=0.2.1
+  - libgcc >=14
   - __glibc >=2.28,<3.0.a0
   - libstdcxx >=14
-  - libgcc >=14
   - _python_abi3_support 1.*
-  - cpython >=3.11
+  - cpython >=3.12
   constrains:
   - numpy >=2.0,<3.0
   - pyarrow >=19.0.0
   license: Apache-2.0
   run_exports: {}
-  size: 4289728
-  timestamp: 1792537376497
+  size: 4678091
+  timestamp: 1796845526889
 - conda: https://conda.anaconda.org/rapidsai/linux-64/rapids-logger-0.3.0-h2931400_0.conda
   sha256: f6082f32a8d1ff1fcd4a7bc58e96458776883b85c7541f678f99970f90f66801
   md5: bffc42b251f62c2f97575f774d40c47d
@@ -35602,46 +35479,47 @@ packages:
   run_exports: {}
   size: 127033
   timestamp: 1785859316786
-- conda: https://conda.anaconda.org/rapidsai/linux-64/rmm-26.10.00-cuda13_cp311_abi3_261007164415_5ab04250.conda
-  build_number: 0
+- conda: https://conda.anaconda.org/rapidsai/linux-64/rmm-26.12.00-cuda13_cp312_abi3_261209155735_79ddd07f.conda
   noarch: python
-  sha256: c9e2f1c0171a0210c04c7a9f03cd304ab24fd9f0062b176629b131eee8ab9866
-  md5: 37db2e1f06e4ea88950b735ba0c6c25c
+  sha256: ace134bb90f772dace82def7eb98ca4b9009dce9a4a32f78974b6876e9024a56
+  md5: c960be6e03d65b7b101b8153324ead88
   depends:
-  - cuda-bindings >=13.0.1,<14.0
+  - cuda-bindings >=13.0.2,<14.0
   - cuda-version >=13,<14.0a0
   - numpy >=2.0,<3.0
+  - rapids-logger 0.3.*
   - python
-  - libgcc >=14
   - libstdcxx >=14
+  - libgcc >=14
   - __glibc >=2.28,<3.0.a0
-  - librmm >=26.10.0,<26.11.0a0
   - _python_abi3_support 1.*
-  - cpython >=3.11
+  - cpython >=3.12
+  - librmm >=26.12.0,<26.13.0a0
   constrains:
   - cupy >=14.0.1,!=14.1.0
   license: Apache-2.0
   run_exports: {}
-  size: 673027
-  timestamp: 1791392054683
-- conda: https://conda.anaconda.org/rapidsai/noarch/dask-cudf-26.10.02-261020221108_2cd6c6c0.conda
-  noarch: python
-  sha256: 453c5abfe443e43659a0a67b4115dd6f7b9d0cd09e391e304c5b1380a6c9df26
-  md5: b77e31dfe2d6a52897fb832495432821
-  depends:
-  - python
-  - cudf 26.10.2.*
-  - nvidia-ml-py >=12
-  - rapids-dask-dependency 26.10.*
-  license: Apache-2.0
-  run_exports: {}
-  size: 47175
-  timestamp: 1792534369843
-- conda: https://conda.anaconda.org/rapidsai/noarch/rapids-dask-dependency-26.10.00-261007164206_06e34f63.conda
+  size: 613322
+  timestamp: 1796832319503
+- conda: https://conda.anaconda.org/rapidsai/noarch/dask-cudf-26.12.00-261209173114_f8595239.conda
   build_number: 0
   noarch: python
-  sha256: d8f917bb1f4073adb3340ed663e04f91fc55e3db7178e2cb3af3bbc90b704df6
-  md5: 2014523277c3301ff203cadcaa5849fb
+  sha256: bbfeccaa2f546af0ddcb739f87a2a8e5a2f168d2da8f2a3650f5b514de2a46cb
+  md5: f61bdeac17183fdd5a0b50dd9470d039
+  depends:
+  - python
+  - cudf 26.12.0.*
+  - nvidia-ml-py >=12
+  - rapids-dask-dependency 26.12.*
+  license: Apache-2.0
+  run_exports: {}
+  size: 49468
+  timestamp: 1796837656672
+- conda: https://conda.anaconda.org/rapidsai/noarch/rapids-dask-dependency-26.12.00-261209155621_199f81c3.conda
+  build_number: 0
+  noarch: python
+  sha256: 1dfcb4e0ce021997fc9e9dd7ee2a83bd860f680a10190f95942cc6805eaadfe1
+  md5: 8179821db4b37a3fd57a3f9ff001c436
   depends:
   - bokeh <3.10
   - dask >=2026.7.1,<2026.7.2
@@ -35649,8 +35527,8 @@ packages:
   - distributed >=2026.7.1,<2026.7.2
   license: Apache-2.0
   run_exports: {}
-  size: 15761
-  timestamp: 1791391452096
+  size: 15653
+  timestamp: 1796831938544
 - conda_source: datashader[0a535e73] @ .
   variants:
     target_platform: noarch
