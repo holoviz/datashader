@@ -668,6 +668,22 @@ def nanmin_in_place(ret, other):
             ret[i] = other[i]
 
 
+@nb.jit(nopython=True, nogil=True, inline="always")
+def shift_and_insert_3d(agg, y, x, value, index):
+    """``shift_and_insert`` on pixel ``agg[y, x]`` of a 3D aggregate.
+
+    Indexes the 3D array directly instead of taking the ``agg[y, x]`` view, as
+    creating the view makes numba emit reference count updates in the calling
+    loop.
+    """
+    j = agg.shape[2] - 1
+    while j > index:
+        agg[y, x, j] = agg[y, x, j-1]
+        j -= 1
+    agg[y, x, index] = value
+    return index + 1
+
+
 @ngjit
 def shift_and_insert(target, value, index):
     """Insert a value into a 1D array at a particular index, but before doing

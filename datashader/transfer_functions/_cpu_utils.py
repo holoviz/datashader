@@ -93,3 +93,59 @@ def _interp_with_lut(x, xp, fp, lut, g0, inv_step):
                 res = fp[j]
         out[i] = res
     return out
+
+
+@nb.jit(nopython=True, nogil=True, parallel=True, cache=True)
+def _interp_rgba(data, xp, fp, left, right, nanval):
+    """Map 2D ``data`` to a packed uint32 RGBA image in a single pass.
+
+    Each channel ``c`` is ``np.interp(data, xp, fp[:, c], left[c], right[c])``
+    truncated to uint8, with NaN mapped to ``nanval[c]``, matching the result of
+    interpolating the channels one at a time and stacking them. ``xp`` must be
+    uniformly spaced and strictly increasing with at least two points, so the
+    interval is found arithmetically and then corrected with exact comparisons.
+    """
+    ny, nx = data.shape
+    n = len(xp)
+    inv_step = (n - 1) / (xp[n - 1] - xp[0])
+    out = np.empty((ny, nx), dtype=np.uint32)
+    for y in nb.prange(ny):
+        for x in range(nx):
+            xv = np.float64(data[y, x])
+            pixel = np.uint32(0)
+            for c in range(4):
+                if np.isnan(xv):
+                    res = nanval[c]
+                elif xv < xp[0]:
+                    res = left[c]
+                elif xv > xp[n - 1]:
+                    res = right[c]
+                elif xv == xp[n - 1]:
+                    res = fp[n - 1, c]
+                else:
+                    j = int((xv - xp[0]) * inv_step)
+                    if j < 0:
+                        j = 0
+                    elif j > n - 2:
+                        j = n - 2
+                    while xv < xp[j]:
+                        j -= 1
+                    while xv >= xp[j + 1]:
+                        j += 1
+                    if xp[j] == xv:
+                        res = fp[j, c]
+                    else:
+                        slope = (fp[j + 1, c] - fp[j, c]) / (xp[j + 1] - xp[j])
+                        res = slope * (xv - xp[j]) + fp[j, c]
+                        if np.isnan(res):
+                            res = slope * (xv - xp[j + 1]) + fp[j + 1, c]
+                            if np.isnan(res) and fp[j, c] == fp[j + 1, c]:
+                                res = fp[j, c]
+                v = int(res)
+                if v < 0:
+                    v = 0
+                elif v > 255:
+                    v = 255
+                pixel |= np.uint32(v) << np.uint32(8 * c)
+            out[y, x] = pixel
+    return out

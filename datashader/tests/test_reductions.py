@@ -1,4 +1,7 @@
+import re
+
 import numpy as np
+import pandas as pd
 import pytest
 import xarray as xr
 
@@ -65,3 +68,45 @@ def test_mode_raise_error():
     cvs = ds.Canvas(x_range=(0, 3), y_range=(0, 4))
     with pytest.raises(NotImplementedError):
         cvs.quadmesh(xr_ds, x="x", y="y", agg=ds.reductions.mode("foo"))
+
+
+def _count_refcount_calls(agg):
+    # The non-wrapper function in the kernel's LLVM IR is the compiled extend loop
+    from datashader.compiler import compile_components
+    from datashader.utils import dshape_from_pandas
+
+    df = pd.DataFrame(dict(x=np.arange(5.), y=np.arange(5.), v=np.arange(5.),
+                           c=pd.Categorical(list("ababa"))))
+    glyph = ds.glyphs.Point("x", "y")
+    create, info, append, _, _, aa2, aa2f, _ = compile_components(
+        agg, dshape_from_pandas(df), glyph, antialias=False, cuda=False, partitioned=False)
+    canvas = ds.Canvas(4, 4, x_range=(0, 4), y_range=(0, 4))
+    extend = glyph._build_extend(canvas.x_axis.mapper, canvas.y_axis.mapper, info, append,
+                                 aa2, aa2f)
+    extend_cpu = [c.cell_contents for c in extend.__closure__
+                  if type(c.cell_contents).__name__ == "CPUDispatcher"][0]
+    bases = create((4, 4))
+    extend_cpu(1.0, 0.0, 1.0, 0.0, 0.0, 4.0, 0.0, 4.0, df.x.values, df.y.values, 4, 4,
+               *bases, *info(df, (4, 4)))
+    ir = next(iter(extend_cpu.inspect_llvm().values()))
+    functions = re.findall(r"(define [^\n]*\{.*?\n\})", ir, re.S)
+    body = max((f for f in functions if "cpython" not in f.split("{")[0]
+                and "cfunc" not in f.split("{")[0]), key=len)
+    return body.count("NRT_incref") + body.count("NRT_decref")
+
+
+@pytest.mark.parametrize("agg", [
+    ds.max("v"),
+    ds.max_n("v", 3),
+    ds.min_n("v", 3),
+    ds.first_n("v", 3),
+    ds.last_n("v", 3),
+    ds.where(ds.max("v")),
+    ds.where(ds.max("v"), "x"),
+    ds.where(ds.first("v"), "x"),
+    ds.by("c", ds.max_n("v", 2)),
+], ids=str)
+def test_append_kernel_has_no_refcounts(agg):
+    # A `return` inside a `for` loop or a non-inlined call inside a conditional in an
+    # append function makes numba emit atomic refcount updates for every point
+    assert _count_refcount_calls(agg) == 0
