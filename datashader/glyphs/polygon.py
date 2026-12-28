@@ -83,6 +83,23 @@ class PolygonGeom(_GeometryLike):
         return extend
 
 
+@ngjit
+def _ring_signed_area2(values, start, stop):
+    """Compute twice the signed area of a ring (positive for CCW, negative for CW)."""
+    if stop - start < 6:
+        return 0.0
+    x_ref = float(values[start])
+    y_ref = float(values[start + 1])
+    area2 = 0.0
+    for k in range(start, stop - 2, 2):
+        dx0 = float(values[k]) - x_ref
+        dy0 = float(values[k + 1]) - y_ref
+        dx1 = float(values[k + 2]) - x_ref
+        dy1 = float(values[k + 3]) - y_ref
+        area2 += dx0 * dy1 - dx1 * dy0
+    return area2
+
+
 def _build_draw_polygon(append, map_onto_pixel, x_mapper, y_mapper, expand_aggs_and_cols):
     @ngjit
     @expand_aggs_and_cols
@@ -138,11 +155,29 @@ def _build_draw_polygon(append, map_onto_pixel, x_mapper, y_mapper, expand_aggs_
                 append(i, xi, startyi, *aggs_and_cols)
             return
 
-        # Build arrays of edges in canvas coordinates
+        # Build arrays of edges in canvas coordinates.
+        # For polygons with holes, ensure each interior ring winds opposite to
+        # the exterior shell so the nonzero winding rule leaves holes empty
+        # regardless of input ring orientation.
+        n_rings = len(offsets) - 1
+        shell_area = (
+            _ring_signed_area2(
+                values, offset_multiplier * offsets[0], offset_multiplier * offsets[1]
+            )
+            if n_rings > 1
+            else 0.0
+        )
         ei = 0
-        for j in range(len(offsets) - 1):
-            start = offset_multiplier*offsets[j]
-            stop = offset_multiplier*offsets[j + 1]
+        for j in range(n_rings):
+            start = offset_multiplier * offsets[j]
+            stop = offset_multiplier * offsets[j + 1]
+            ring_sign = 1
+            if j > 0 and shell_area != 0.0:
+                hole_area = _ring_signed_area2(values, start, stop)
+                if (shell_area > 0.0 and hole_area > 0.0) or (
+                    shell_area < 0.0 and hole_area < 0.0
+                ):
+                    ring_sign = -1
             for k in range(start, stop - 2, 2):
                 x0 = values[k]
                 y0 = values[k + 1]
@@ -160,13 +195,13 @@ def _build_draw_polygon(append, map_onto_pixel, x_mapper, y_mapper, expand_aggs_
                     ys[ei, 0] = y0c
                     xs[ei, 1] = x1c
                     ys[ei, 1] = y1c
-                    yincreasing[ei] = 1
+                    yincreasing[ei] = ring_sign
                 elif y1c < y0c:
                     xs[ei, 1] = x0c
                     ys[ei, 1] = y0c
                     xs[ei, 0] = x1c
                     ys[ei, 0] = y1c
-                    yincreasing[ei] = -1
+                    yincreasing[ei] = -ring_sign
                 else:
                     # Skip horizontal edges
                     continue
