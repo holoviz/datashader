@@ -587,3 +587,20 @@ def test_raster_vs_points_coords():
     # Coordinates should be identical, not merely close.
     np.testing.assert_array_equal(im_points.coords["x"], im_raster.coords["x"])
     np.testing.assert_array_equal(im_points.coords["y"], im_raster.coords["y"])
+
+
+@pytest.mark.parametrize("x_range,y_range", [
+    ((10, 20), (0, 3)),
+    ((-20, -10), (0, 3)),
+    ((0, 3), (10, 20)),
+    ((0, 3), (-20, -10)),
+])
+def test_raster_non_overlapping_range_raises(x_range, y_range):
+    src = xr.DataArray(
+        np.ones((4, 4)),
+        coords={"y": [0.0, 1.0, 2.0, 3.0], "x": [0.0, 1.0, 2.0, 3.0]},
+        dims=["y", "x"],
+    )
+    cvs = ds.Canvas(plot_width=4, plot_height=4, x_range=x_range, y_range=y_range)
+    with pytest.raises(ValueError, match="do not match closely enough"):
+        cvs.raster(src)
