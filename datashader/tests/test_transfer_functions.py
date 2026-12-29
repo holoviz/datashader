@@ -579,6 +579,32 @@ def test_shade_category_bool_span(array, how):
     assert_eq_ndarray(rgba[0, 1:, :3], np.array([[255, 0, 0], [255, 0, 0]], dtype='u1'))
 
 
+@pytest.mark.parametrize('color_baseline', [9, 9.5])
+def test_shade_category_color_baseline_unsigned(array, color_baseline):
+    # Categories below an explicit baseline contribute nothing, as with
+    # signed/float aggregates; unsigned counts must not wrap around, and a
+    # fractional baseline must not fail on integer data.
+    coords = [np.array([0, 1]), np.array([2, 5])]
+    data = np.array([[(0, 12, 0), (3, 0, 3)],
+                     [(12, 12, 12), (24, 0, 0)]], dtype='u4')
+    cat_agg = tf.Image(array(data),
+                       coords=(coords + [['a', 'b', 'c']]),
+                       dims=(dims + ['cats']))
+    colors = [(255, 0, 0), '#0000FF', 'orange']
+    kwargs = dict(color_key=colors, how='linear', min_alpha=20,
+                  color_baseline=color_baseline)
+
+    img = tf.shade(cat_agg, **kwargs)
+    sol = tf.shade(cat_agg.astype('f8'), **kwargs)
+    assert_eq_xr(img, sol)
+
+    rgba = img.data.view(np.uint8).reshape((*img.shape, 4))
+    # Only category 'b' is above the baseline in this pixel: pure blue
+    assert_eq_ndarray(rgba[0, 0], np.array([0, 0, 255, 67], dtype='u1'))
+    # No category is above the baseline: average of the present categories
+    assert_eq_ndarray(rgba[0, 1, :3], np.array([170, 55, 85], dtype='u1'))
+
+
 def test_shade_zeros(array):
     coords = [np.array([0, 1]), np.array([2, 5])]
     cat_agg = tf.Image(array([[(0, 0, 0), (0, 0, 0)],
