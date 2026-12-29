@@ -467,6 +467,12 @@ def _colorize(agg, color_key, how, alpha, span, min_alpha, name, color_baseline,
         data = data.astype(np.uint32)
 
     color_data = xp.array(data, order='C', copy=True)
+    if color_baseline is not None and color_data.dtype.kind in 'biu':
+        # Subtract the baseline in float64: in integer arithmetic a category
+        # below the baseline wraps around (e.g. unsigned counts) instead of
+        # clipping to zero below, and a fractional baseline cannot be
+        # subtracted in-place from an integer array at all.
+        color_data = color_data.astype(np.float64)
     nan_mask = np.isnan(data)
     color_mask = ~nan_mask
 
