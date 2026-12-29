@@ -1139,7 +1139,7 @@ x- and y-coordinate arrays must have 1 or 2 dimensions.
         width_ratio = min((xmax - xmin) / (self.x_range[1] - self.x_range[0]), 1)
         height_ratio = min((ymax - ymin) / (self.y_range[1] - self.y_range[0]), 1)
 
-        if np.isclose(width_ratio, 0) or np.isclose(height_ratio, 0):
+        if np.isclose(max(width_ratio, 0), 0) or np.isclose(max(height_ratio, 0), 0):
             raise ValueError('Canvas x_range or y_range values do not match closely enough '
                              'with the data source to be able to accurately rasterize. '
                              'Please provide ranges that are more accurate.')
