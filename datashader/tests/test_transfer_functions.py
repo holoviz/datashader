@@ -310,6 +310,33 @@ def test_shade_mpl_cmap(agg):
     assert_eq_xr(img, sol)
 
 
+@pytest.mark.parametrize('how', ['eq_hist', 'linear', 'log', 'cbrt'])
+def test_shade_constant_mpl_cmap(how):
+    cm = pytest.importorskip('matplotlib.cm')
+    cmap = cm.viridis
+    data = ~np.eye(3, dtype='bool')
+    x = xr.DataArray(data, coords=coords, dims=dims)
+    top_color = np.array(cmap(1.0, bytes=True), dtype=np.uint8).view(np.uint32)[0]
+    sol = tf.Image(np.where(data, top_color, 0).astype('uint32'),
+                   coords=coords, dims=dims)
+    img = tf.shade(x, cmap=cmap, how=how)
+    assert_eq_xr(img, sol)
+
+
+def test_shade_constant_span_mpl_cmap():
+    cm = pytest.importorskip('matplotlib.cm')
+    cmap = cm.viridis
+    data = np.array([[np.nan, 5.0, 5.0],
+                     [5.0, np.nan, 5.0],
+                     [5.0, 5.0, np.nan]])
+    x = xr.DataArray(data, coords=coords, dims=dims)
+    top_color = np.array(cmap(1.0, bytes=True), dtype=np.uint8).view(np.uint32)[0]
+    sol = tf.Image(np.where(np.isnan(data), 0, top_color).astype('uint32'),
+                   coords=coords, dims=dims)
+    img = tf.shade(x, cmap=cmap, how='linear', span=(5.0, 5.0))
+    assert_eq_xr(img, sol)
+
+
 def test_shade_mpl_cmap_alpha():
     colors = pytest.importorskip('matplotlib.colors')
     agg = xr.DataArray([[0.0, 0.5], [1.0, np.nan]], dims=['y_axis', 'x_axis'])
