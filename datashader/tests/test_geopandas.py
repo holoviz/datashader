@@ -456,3 +456,63 @@ def test_geopandas_empty_dataframe(glyph):
 
     assert out.shape == (10, 10)
     assert np.all(out.data == 0)
+
+
+@pytest.mark.skipif(not geopandas, reason="geopandas not installed")
+@pytest.mark.parametrize("as_multipolygon", [False, True])
+@pytest.mark.parametrize("shell_ccw", [True, False])
+def test_geopandas_polygon_hole_same_winding(as_multipolygon, shell_ccw):
+    # Regression test for https://github.com/holoviz/datashader/issues/1580
+    from shapely.geometry import MultiPolygon, Polygon
+
+    shell = [(1, 1), (9, 1), (9, 9), (1, 9)]  # CCW
+    hole_cw = [(3, 3), (3, 7), (7, 7), (7, 3)]  # CW
+    hole_ccw = [(3, 3), (7, 3), (7, 7), (3, 7)]  # CCW
+    if not shell_ccw:
+        shell = list(reversed(shell))
+        hole_opposite, hole_same = hole_ccw, hole_cw
+    else:
+        hole_opposite, hole_same = hole_cw, hole_ccw
+
+    geom_opp = Polygon(shell, [hole_opposite])
+    geom_same = Polygon(shell, [hole_same])
+    if as_multipolygon:
+        geom_opp = MultiPolygon([geom_opp])
+        geom_same = MultiPolygon([geom_same])
+
+    cvs = ds.Canvas(plot_width=10, plot_height=10, x_range=(0, 10), y_range=(0, 10))
+    agg_opp = cvs.polygons(
+        geopandas.GeoDataFrame(geometry=[geom_opp]), geometry="geometry", agg=ds.count()
+    )
+    agg_same = cvs.polygons(
+        geopandas.GeoDataFrame(geometry=[geom_same]), geometry="geometry", agg=ds.count()
+    )
+
+    assert agg_opp.values[5, 5] == 0
+    assert agg_same.values[5, 5] == 0
+    assert agg_same.values[2, 2] == 1
+    assert_eq_ndarray(agg_same.values, agg_opp.values)
+
+
+@pytest.mark.skipif(not geopandas, reason="geopandas not installed")
+def test_geopandas_polygon_multiple_holes_mixed_winding_and_large_coords():
+    from shapely.geometry import Polygon
+
+    ox, oy = 1_000_000.0, 5_000_000.0
+    shell = [(ox + 1, oy + 1), (ox + 19, oy + 1), (ox + 19, oy + 19), (ox + 1, oy + 19)]
+    # One hole wound CW (opposite to shell) and one wound CCW (same as shell)
+    hole1_cw = [(ox + 3, oy + 3), (ox + 3, oy + 8), (ox + 8, oy + 8), (ox + 8, oy + 3)]
+    hole2_ccw = [(ox + 12, oy + 12), (ox + 17, oy + 12), (ox + 17, oy + 17), (ox + 12, oy + 17)]
+
+    poly = Polygon(shell, [hole1_cw, hole2_ccw])
+    gdf = geopandas.GeoDataFrame(geometry=[poly])
+    cvs = ds.Canvas(
+        plot_width=20, plot_height=20, x_range=(ox, ox + 20), y_range=(oy, oy + 20)
+    )
+    agg = cvs.polygons(gdf, geometry="geometry", agg=ds.count()).values
+
+    assert agg[5, 5] == 0
+    assert agg[14, 14] == 0
+    assert agg[2, 2] == 1
+    assert agg[10, 10] == 1
+
