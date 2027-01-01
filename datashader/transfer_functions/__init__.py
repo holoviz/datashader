@@ -391,7 +391,11 @@ def _interpolate(agg, cmap, how, alpha, span, min_alpha, name, rescale_discrete_
         rgba = np.dstack([r, g, b, a])
     elif callable(cmap):
         # Assume callable is matplotlib colormap
-        scaled_data = (data - span[0])/(span[1] - span[0])
+        if span[1] == span[0]:
+            xp = cupy if cupy and isinstance(data, cupy.ndarray) else np
+            scaled_data = xp.where(xp.isnan(data), np.nan, 1.0)
+        else:
+            scaled_data = (data - span[0])/(span[1] - span[0])
         if cupy and isinstance(scaled_data, cupy.ndarray):
             # Convert cupy array to numpy before passing to matplotlib colormap
             scaled_data = cupy.asnumpy(scaled_data)
